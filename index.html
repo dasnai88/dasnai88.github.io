@@ -1,19 +1,130 @@
 <!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PanTerra - Подбор недвижимости в Казани для жизни и инвестиций</title>
-  <meta name="description" content="Агентство недвижимости PanTerra - профессиональный подбор квартир в Казани для жизни и инвестиций. 20 лет опыта, более 1000 клиентов." />
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-  <link rel="mask-icon" href="/favicon.svg" color="#0ea5a4" />
-  <meta name="theme-color" content="#0ea5a4" />
-    <script type="module" crossorigin src="/assets/index-DVJ5USwi.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-nOxB0J7m.css">
-  </head>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f6f8">
+<meta name="description" content="SNOWDC — личное портфолио Ильшата Давлетзянова. Сноуборд, соревнования, сотрудничество.">
+<link rel="icon" href="mono-mark.png" type="image/png">
+<link rel="preload" as="image" href="terrain-mono-gate.webp">
+<link rel="preload" as="image" href="nitro-poster.webp">
+<link rel="preload" as="font" href="Jost-Bold.woff" type="font/woff" crossorigin>
+<title>SNOWDC | Ильшат Давлетзянов</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="enhancements.css">
+<link rel="stylesheet" href="board-motion.css">
+<link rel="stylesheet" href="editorial.css">
+<link rel="stylesheet" href="story-motion.css">
+<link rel="stylesheet" href="nitro.css">
+<script defer src="enhancements.js"></script>
+<script defer src="board-motion.js"></script>
+<script defer src="story-motion.js"></script>
+<script defer src="nitro-model.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="top">
+  <div class="shell nav">
+    <a class="wordmark" href="#main" aria-label="SNOWDC, главная"><img src="mono-mark.png" width="192" height="77" alt=""><span>SNOWDC</span></a>
+    <nav aria-label="Разделы сайта">
+      <a href="#sport">Спортивный путь</a>
+      <a href="#collab">Контакт</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-scene" aria-hidden="true">
+      <div class="hero-terrain"></div>
+      <div class="board-motion">
+        <img class="hero-board" src="nitro-poster.webp" alt="" width="1100" height="850" fetchpriority="high">
+        <model-viewer id="nitro-hero-model" data-src="nitro-team-pro.glb" alt="" tabindex="-1" camera-orbit="-32deg 47deg 108%" field-of-view="28deg" environment-image="neutral" exposure="0.85" shadow-intensity="0.35" interaction-prompt="none" touch-action="pan-y" loading="eager" reveal="auto"></model-viewer>
+      </div>
+    </div>
+    <div class="shell hero-inner">
+      <div class="hero-content">
+        <p class="hero-name">Ильшат Давлетзянов <span>·</span> Татарстан</p>
+        <h1 id="hero-title">SNOWDC</h1>
+        <p class="hero-line">Из SBX<br>в <strong>слоупстайл.</strong></p>
+        <p class="hero-description">Пять лет в сноуборд-кроссе. Сейчас катаю слоупстайл. Между каталками тренируюсь в зале: личный рекорд в жиме лёжа — 120 кг.</p>
+        <a class="intro-link" href="#sport">Мой спортивный путь</a>
+      </div>
+      <div class="art-credit"><span>Nitro Team Pro 149 · Моя 3D-модель</span><button type="button" class="motion-toggle" hidden aria-pressed="false">Пауза анимации</button></div>
+    </div>
+  </section>
 
-  <body>
-    <div id="root"></div>
-  </body>
+  <section id="sport" class="story" aria-labelledby="story-title">
+    <div class="shell story-heading" data-sn-reveal>
+      <h2 id="story-title">Соревнования</h2>
+      <p>Международный и российский спортивный опыт</p>
+    </div>
+
+    <figure class="story-visual">
+      <div class="story-motion" aria-hidden="true">
+        <img src="international-art.webp" width="1672" height="941" alt="" loading="lazy">
+        <div class="story-wind"></div>
+      </div>
+      <div class="shell story-caption" data-sn-reveal>
+        <p class="story-kicker">Международный опыт</p>
+        <h3>Дети<br>Азии</h3>
+        <p class="story-subtitle">II зимние Международные<br>спортивные игры</p>
+      </div>
+      <figcaption class="story-credit">Художественная иллюстрация</figcaption>
+    </figure>
+
+    <div class="shell event-editorial" data-sn-reveal>
+      <div class="event-label"><p>Другие ключевые<br>соревнования</p></div>
+      <div class="event-narrative">
+        <ul class="event-selection">
+          <li>Международные рождественские гонки по сноуборду</li>
+          <li>Зимняя Спартакиада учащихся России</li>
+          <li>Кубок России</li>
+          <li>Первенство России</li>
+        </ul>
+        <a class="source-link" href="https://jsnowboard.ru/athletes/view/1566" target="_blank" rel="noopener noreferrer">Официальный профиль Just Snowboard</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="nitro-story" id="nitro" aria-labelledby="nitro-title">
+    <div class="shell nitro-heading" data-sn-reveal>
+      <h2 id="nitro-title">Моя доска,<br>мой <strong>проект.</strong></h2>
+      <p>Nitro Team Pro 149. Собственная 3D-модель, созданная по моей доске. Две сцены — один характер.</p>
+    </div>
+    <figure class="nitro-figure nitro-first">
+      <picture>
+        <img src="nitro-first-light-1920.webp" srcset="nitro-first-light-960.webp 960w, nitro-first-light-1920.webp 1920w, nitro-first-light-3840.webp 3840w" sizes="(min-width: 1440px) 1440px, 100vw" width="3840" height="2160" alt="Nitro Team Pro с креплениями на заснеженном вельвете при дневном свете" loading="lazy" decoding="async">
+      </picture>
+      <figcaption class="shell"><strong>First Light</strong><span class="nitro-caption-detail">Снег. Свет. Детали.</span></figcaption>
+    </figure>
+    <figure class="nitro-figure nitro-dark">
+      <picture>
+        <img src="nitro-after-dark-1920.webp" srcset="nitro-after-dark-960.webp 960w, nitro-after-dark-1920.webp 1920w, nitro-after-dark-3840.webp 3840w" sizes="(min-width: 1800px) 1800px, 100vw" width="3840" height="2160" alt="Детальный вид чёрных креплений Nitro в контрастном красно-синем студийном свете" loading="lazy" decoding="async">
+      </picture>
+      <figcaption class="shell"><strong>After Dark</strong><span class="nitro-caption-detail">Ночной студийный свет.</span></figcaption>
+    </figure>
+  </section>
+
+  <section id="collab" class="contact-finale" aria-labelledby="contact-title">
+    <div class="shell finale-inner" data-sn-reveal>
+      <div class="finale-main">
+        <p class="finale-label">SNOWDC <span>·</span> Сезон 2026/27</p>
+        <h2 id="contact-title">На связи<span>.</span></h2>
+        <p>Открыт к сотрудничеству: сноуборд, экипировка и спортивный контент.</p>
+        <a class="btn primary" href="https://t.me/iamsnowdc" target="_blank" rel="noopener noreferrer">Написать в Telegram</a>
+        <a class="copy-contact" href="https://t.me/iamsnowdc" data-sn-copy="@iamsnowdc">Копировать @iamsnowdc</a>
+      </div>
+      <div id="media" class="finale-links" aria-label="Социальные сети и спортивное портфолио">
+        <a href="https://www.tiktok.com/@iamsnowdc" target="_blank" rel="noopener noreferrer"><span>TikTok</span> <small>@iamsnowdc</small></a>
+        <a href="https://t.me/snowhokage" target="_blank" rel="noopener noreferrer"><span>Telegram-канал</span> <small>Ильшат | snowdc</small></a>
+        <a href="mediakit.pdf" download="SNOWDC_MediaKit_2027.pdf"><span>Медиакит</span> <small>PDF</small></a>
+      </div>
+    </div>
+    <footer class="shell final-footer">
+      <a class="footer-mark" href="#main" aria-label="SNOWDC, на главную">SNOWDC</a>
+      <span>Ильшат Давлетзянов · Татарстан</span>
+    </footer>
+  </section>
+</main>
+</body>
 </html>

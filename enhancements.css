@@ -1,0 +1,50 @@
+/* Import AFTER the site's own stylesheet. */
+:root{--sn-accent:var(--ice,#65d9ed);--sn-line:var(--line,#263746);--sn-surface:var(--panel,#0c141c)}
+.sn-scroll-progress{position:fixed;inset:0 0 auto;height:2px;z-index:101;pointer-events:none;background:transparent}
+.sn-scroll-progress>span{display:block;width:100%;height:100%;background:var(--sn-accent);transform-origin:left center;transform:scaleX(0)}
+.sn-menu{display:none}
+.nav a[aria-current="location"]{color:var(--sn-accent)}
+.nav nav a[aria-current="location"]{box-shadow:inset 0 -2px 0 var(--sn-accent);padding-block:10px}
+.sn-menu:focus-visible,.sn-copy-status:focus-visible{outline:2px solid var(--sn-accent);outline-offset:3px}
+.sn-menu-icon{display:inline-grid;gap:5px;width:18px}
+.sn-menu-icon i{display:block;height:2px;width:100%;border-radius:1px;background:currentColor;transition:transform 160ms ease}
+.sn-menu[aria-expanded="true"] .sn-menu-icon i:first-child{transform:translateY(3.5px) rotate(45deg)}
+.sn-menu[aria-expanded="true"] .sn-menu-icon i:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.sn-copy-status{font-size:.875rem;display:block;color:var(--sn-accent);min-height:1.35em}
+.sn-copy-status:empty{display:none}
+@keyframes sn-enter {from{opacity:.78;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.sn-revealed{animation:sn-enter 460ms cubic-bezier(.22,.75,.3,1) both}
+@media (hover:hover) and (pointer:fine){
+  .btn,.nav-cta,.social{transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+  .btn:hover,.nav-cta:hover{transform:translateY(-2px)}
+  .social:hover{transform:translateY(-1px)}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:80px}
+  /* Visible fallback nav for JS-disabled readers. */
+  .top{position:sticky;top:0;z-index:90}
+  .top .nav{height:auto;min-height:62px;flex-wrap:wrap;padding-top:7px;padding-bottom:7px;column-gap:8px;row-gap:0}
+  .top .nav > nav{display:flex;flex:0 0 100%;order:4;justify-content:space-between;gap:8px;min-width:0;font-size:clamp(.79rem,3.8vw,.95rem);padding:4px 0}
+  .top .nav > nav a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;flex:1}
+  /* Compact disclosure only after successful JS initialization. */
+  .top .nav.sn-nav-ready{flex-wrap:nowrap;position:relative}
+  .top .nav.sn-nav-ready>nav{display:none;position:absolute;top:calc(100% + 1px);right:0;left:0;flex-direction:column;align-items:stretch;background:var(--sn-surface);border:1px solid var(--sn-line);box-shadow:0 16px 38px #0008;border-radius:6px;padding:8px;max-height:calc(80dvh - 60px);overflow:auto;font-size:1rem}
+  .top .nav.sn-menu-open>nav{display:flex}
+  .top .nav.sn-menu-open>nav a{justify-content:flex-start;padding:12px 14px;min-height:44px;border-radius:4px;font-weight:650}
+  .top .nav.sn-menu-open>nav a[aria-current="location"]{box-shadow:none;background:color-mix(in srgb,var(--sn-accent) 9%,transparent)}
+  .sn-menu{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 11px;background:transparent;border:1px solid var(--sn-line);border-radius:6px;color:inherit;font:inherit;font-size:.86rem;font-weight:700;cursor:pointer;margin-left:auto}
+  .top .nav .nav-cta{min-height:44px;display:inline-flex;align-items:center;white-space:nowrap;padding-inline:11px}
+  .top .nav .wordmark{min-width:0}
+  /* Very narrow viewports retain an accessible menu button. */
+  @media(max-width:350px){.sn-menu-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}}
+}
+@media(prefers-reduced-motion:reduce){
+  .sn-revealed{animation:none!important;transform:none!important;opacity:1!important}
+  .sn-menu-icon i,.btn,.nav-cta,.social{transition:none!important}
+  .btn:hover,.nav-cta:hover,.social:hover{transform:none!important}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:125px}
+ html:has(.sn-nav-ready){scroll-padding-top:80px}
+}
+@media(max-width:375px){.sn-menu-label{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}}

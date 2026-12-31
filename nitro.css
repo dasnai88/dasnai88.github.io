@@ -1,0 +1,28 @@
+/* The original Nitro Team Pro is shown as a real mesh; a real transparent render
+   is the immediate and reduced-motion fallback. No remote graphics dependency. */
+.board-motion{aspect-ratio:1100/850; max-block-size:var(--board-max-height,min(75vh,690px))}
+.board-motion .hero-board{width:100%;height:auto;max-height:100%;object-fit:contain;filter:drop-shadow(0 13px 15px #15212f26)}
+#nitro-hero-model{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;--poster-color:transparent;background:transparent;transition:opacity .28s ease;--progress-bar-color:transparent;--progress-mask:transparent}
+.board-motion.model-ready #nitro-hero-model{opacity:1}
+.board-motion.model-ready .hero-board{opacity:0}
+.hero-board{transition:opacity .28s ease}
+@media (min-width:1001px){.hero{--board-top:18%;--board-right:1%;--board-size:min(62vw,910px)}.board-motion{max-inline-size:62%}}
+@media(max-width:760px){.board-motion{max-block-size:var(--board-max-height-mobile,clamp(280px,75vw,450px));max-inline-size:94%;inset-block-start:5%}}
+@media(prefers-reduced-motion:reduce){.board-motion.model-ready #nitro-hero-model{opacity:0}.board-motion.model-ready .hero-board{opacity:1}}
+/* An editorial image story, not a series of product cards. */
+.nitro-story{overflow:hidden;background:#fafbfc;color:#111316;padding-top:clamp(58px,8vw,112px)}
+.nitro-heading{display:grid;grid-template-columns:1.55fr .65fr;gap:clamp(24px,6vw,88px);align-items:end;padding-bottom:clamp(26px,4vw,48px)}
+.nitro-heading h2{font-size:clamp(3rem,7.4vw,7.2rem);line-height:.96;letter-spacing:-.052em}
+.nitro-heading h2 strong{font-weight:700;color:#bd1419}
+.nitro-heading p{font-size:clamp(1rem,1.35vw,1.2rem);line-height:1.45;color:#424d58;max-width:380px}
+.nitro-figure{position:relative;margin:0}
+.nitro-figure picture,.nitro-figure img{display:block;width:100%;height:auto}
+.nitro-first{margin-inline:auto;width:min(1440px,100%)}
+.nitro-first figcaption,.nitro-dark figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:17px 30px;font-size:1rem}
+.nitro-first figcaption{color:#404950}
+.nitro-figure figcaption strong{font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.15;letter-spacing:-.03em;color:inherit}
+.nitro-dark{background:#080b13;color:#f5f6f8;padding-bottom:24px}
+.nitro-dark picture{width:min(1800px,100%);margin-inline:auto}
+.nitro-dark figcaption{padding-bottom:18px;color:#dbe0e6}
+.nitro-caption-detail{color:inherit;opacity:.85;text-align:right}
+@media(max-width:760px){.nitro-heading{grid-template-columns:1fr;gap:15px}.nitro-heading h2{font-size:clamp(3rem,12vw,4.9rem)}.nitro-first figcaption,.nitro-dark figcaption{padding-block:14px 22px}.nitro-caption-detail{max-width:55%;font-size:.92rem}.nitro-dark{padding-bottom:8px}}

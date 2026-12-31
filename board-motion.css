@@ -1,0 +1,70 @@
+/* MONO × GATE / scroll-reactive snowboard. Import after the site theme.
+   Scene is decorative, never intercepts input, and is static without JS.
+   Tune placement through --board-size / --board-right / --board-top. */
+.hero{position:relative;isolation:isolate;}
+.hero > :not(.hero-scene){z-index:1;}
+.hero-content,.hero-copy,.hero-inner{position:relative;z-index:2;}
+.hero-scene{
+  position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0;
+  user-select:none;
+}
+.hero-terrain{position:absolute;inset:0;pointer-events:none;}
+.board-motion{
+  position:absolute;
+  inline-size:var(--board-size,clamp(275px,40vw,590px));
+  max-inline-size:45%;
+  inset-inline-end:var(--board-right,clamp(80px,7vw,128px));
+  inset-block-start:var(--board-top,11%);
+  transform:translate3d(var(--board-scroll-x,0px),var(--board-scroll-y,0px),0) rotate(var(--board-scroll-r,0deg));
+  transform-origin:center;
+  transition:transform 150ms cubic-bezier(.22,.7,.25,1);
+}
+.hero-board{
+  display:block;inline-size:100%;block-size:auto;max-inline-size:100%;
+  max-block-size:var(--board-max-height, min(520px,74vh));
+  object-fit:contain;transform-origin:50% 50%;
+  animation:sn-board-idle 9s cubic-bezier(.4,0,.2,1) infinite;
+  animation-play-state:paused;
+}
+/* Layer composition, not overlapping transforms: outer wrapper follows scroll;
+   inner image floats subtly. No transform on the text or on the page itself. */
+.sn-board-in-view .hero-board{animation-play-state:running;}
+@keyframes sn-board-idle {
+  0%,100% {transform:translate3d(0,0,0) rotate(0deg);}
+  50%     {transform:translate3d(2.5px,-3.5px,0) rotate(.55deg);}
+}
+/* On phones use a dedicated scene row below the text, rather than overlaying
+   the title/buttons. Place .hero-scene after the copy in the markup. */
+@media(max-width:760px){
+  .hero-scene{
+    position:relative;inset:auto;grid-column:1/-1;order:99;
+    inline-size:100%;block-size:var(--board-scene-mobile-height,clamp(235px,64vw,370px));
+    margin-block-start:0;z-index:0;
+  }
+  .board-motion{
+    inline-size:var(--board-size-mobile,min(78%,400px));
+    max-inline-size:84%;inset-inline-end:var(--board-right-mobile,12%);
+    inset-block-start:var(--board-top-mobile,3%);
+  }
+  .hero-board{max-block-size:var(--board-max-height-mobile,clamp(210px,54vw,325px));}
+}
+@media(prefers-reduced-motion:reduce){
+  .board-motion,.hero-board{transform:none!important;transition:none!important;animation:none!important;}
+}
+/* Composition from approved MONO × GATE reference. */
+.hero{--board-size:min(61vw,860px);--board-top:22%;--board-right:0%;--board-max-height:min(80vh,740px)}
+.hero-scene{z-index:0}
+.board-motion{max-inline-size:61%;inset-block-end:auto;inset-inline-end:var(--board-right)}
+.hero-board{filter:drop-shadow(10px 22px 15px rgba(26,39,49,.13))}
+.hero-inner{z-index:2}
+@media(min-width:761px) and (max-width:1000px){.hero{--board-top:30%;--board-size:65vw;--board-right:-3%;--board-max-height:550px}}
+@media(max-width:760px){.hero{--board-scene-mobile-height:clamp(300px,78vw,480px);--board-size-mobile:min(90%,480px);--board-right-mobile:2%;--board-top-mobile:0%;--board-max-height-mobile:clamp(280px,75vw,450px)}.hero-scene{order:1;aspect-ratio:auto;min-height:0;position:relative;z-index:0}.board-motion{max-inline-size:94%;inset-block-end:auto}.hero-stats{order:3}.art-credit{order:2}}
+@media(max-width:360px){.hero{--board-scene-mobile-height:280px;--board-max-height-mobile:275px}}
+/* Keep both board tips visible above the stats, at the approved angle. */
+@media(min-width:1001px){.hero{--board-size:min(58vw,790px);--board-top:13%;--board-right:1.2%;--board-max-height:min(72vh,670px)}.board-motion{max-inline-size:58%}}
+@media(min-width:761px) and (max-width:1000px){.hero{--board-top:23%;--board-max-height:500px}}
+.art-credit{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 8px 0 10px}
+.motion-toggle{border:0;background:none;color:#a20c10;font:inherit;font-weight:800;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:4px 7px;white-space:nowrap}
+.motion-toggle[hidden]{display:none}
+@media(max-width:760px){.board-motion{inset-inline-end:var(--board-right-mobile,2%)}.art-credit{height:auto;min-height:44px;margin:-2px 16px 0;max-width:calc(100% - 32px);font-size:.72rem;gap:5px;flex-wrap:wrap;padding:0 5px;right:auto;order:2}.hero-stats{margin-top:6px}.hero{--board-top-mobile:2%}}
+@media(max-width:360px){.hero{--board-max-height-mobile:250px;--board-scene-mobile-height:280px}}

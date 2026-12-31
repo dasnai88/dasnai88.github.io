@@ -1,0 +1,28 @@
+/* A restrained alpine camera move. Only scenery moves; lettering and layout stay fixed. */
+.story-motion {
+  position:absolute; inset:0; z-index:-2; overflow:hidden; pointer-events:none;
+  transform:translate3d(0,var(--story-pan,0px),0) scale(var(--story-scale,1));
+  transform-origin:50% 50%;
+}
+.story-motion img { z-index:0; }
+.story-wind {
+  position:absolute; inset:-5% -18% -5% 29%;
+  pointer-events:none; opacity:0;
+  background:
+    radial-gradient(ellipse 42% 4% at 80% 47%,rgba(255,255,255,.55),transparent 90%),
+    radial-gradient(ellipse 33% 7% at 57% 64%,rgba(255,255,255,.47),transparent 95%),
+    radial-gradient(ellipse 46% 6% at 71% 75%,rgba(255,255,255,.28),transparent 90%);
+  transform:rotate(-13deg) translate3d(20%,0,0);
+  mask-image:linear-gradient(90deg,transparent 0%,#000 29%);
+}
+.story-visual.story-motion-visible .story-wind { animation:story-spindrift 4.6s ease-in-out both; }
+@keyframes story-spindrift{
+  0% { opacity:0;transform:rotate(-13deg) translate3d(20%,4%,0); }
+  32% { opacity:.78; }
+  75% { opacity:.43; }
+  100% { opacity:0; transform:rotate(-13deg) translate3d(-18%,-4%,0); }
+}
+@media (prefers-reduced-motion:reduce){
+  .story-motion{transform:none!important;}
+  .story-wind{animation:none!important;opacity:0!important;}
+}
